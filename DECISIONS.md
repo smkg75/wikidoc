@@ -112,6 +112,15 @@ A wiki writes most of its paths as fragments relative to an unspoken root. Check
 nearly free and keeps its real findings. A path whose own line says it was binned or moved is a
 correct trace.
 
+**`tidy` makes the wiki efficient, by judgement and not by threshold** · 2026-12-26
+Measured on a real wiki: it doubled in under three months, through a dozen tidies that reported
+nothing of it. Each looked for what was false, on the diff since the last one, and growth is neither
+false nor visible in a diff; moving history to `log.md` only moved the weight. The first idea was a
+size cap per file and per section. The user's word: ask the model for simple ways to make the wiki
+more efficient, and trust it with the means, as long as the base structure holds. So the step states
+the aim, what a question costs to answer, and two guards: the structure, and no fact lost. It has
+its own commit, so a reorganisation is reverted without losing the clean.
+
 **A pass archives its record, not its renders** · 2026-09-17
 Measured on a real workspace: 1.7 GB of `logs/` out of 1.8 were page images of closed passes. A
 render is a cache: `collect.py --render` redraws it from the original in seconds, and what a closed

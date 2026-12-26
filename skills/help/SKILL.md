@@ -17,7 +17,7 @@ setup     once per machine; config.yaml from the documents themselves, the wiki 
 tri       one filing pass: collect, read, route, decide, apply, learn                                         files
 quick-tri the quick pass: tri sized on the inboxes alone, Desktop and Downloads first                         files
 wiki      answers from the wiki and writes to it; fires on its own when a fact is asked or surfaces           wiki
-tidy      the regular clean of the wiki, done alone: one git commit to read, the open questions named        wiki
+tidy      the regular clean of the wiki, done alone: truer and cheaper to read, in git commits you can revert wiki
 help      this flow, and where the workspace stands                                                           read-only
 ```
 

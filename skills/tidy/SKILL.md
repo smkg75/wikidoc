@@ -1,12 +1,12 @@
 ---
 name: tidy
-description: The regular clean of the wiki - examines it, cleans what the wiki or its sources settle, and reports what changed and what stays open. Runs alone, from a routine or on request. Use when the user asks to tidy or clean up the wiki, or asks whether it is healthy, stale, bloated or contradicting itself.
+description: The regular clean of the wiki - examines it, cleans what the wiki or its sources settle, makes it cheaper to read, and reports what changed and what stays open. Runs alone, from a routine or on request. Use when the user asks to tidy or clean up the wiki, or asks whether it is healthy, stale, bloated or contradicting itself.
 argument-hint: "nothing for what changed since the last tidy, 'full' to read the whole wiki"
 ---
 
 # Tidy
 
-The upkeep of the wiki, done alone: examine, clean, report. The user reads what changed afterwards; nothing waits on them. Three things make that safe. The workspace is a local git repository, so every clean is one commit the user can read and revert. The examination is finished before the first edit, so each finding is checked against the state it was found in. And a fact is only ever settled by the wiki's own dated replacement or by its source document, never by a guess: what neither settles stays, as an open question.
+The upkeep of the wiki, done alone: examine, clean, make efficient, report. The user reads what changed afterwards; nothing waits on them. Three things make that safe. The workspace is a local git repository, so the clean and the efficiency work are each one commit the user can read and revert. The examination is finished before the first edit, so each finding is checked against the state it was found in. And a fact is only ever settled by the wiki's own dated replacement or by its source document, never by a guess: what neither settles stays, as an open question.
 
 The audit of a filing rule is another thing: `route.py --audit`, in `skills/tri/SKILL.md`.
 
@@ -57,12 +57,22 @@ Each finding gets one of four fates.
 
 Edit file by file, surgically, and re-read each edit at its place.
 
-Done when: every finding has its fate, and `git diff` shows only edits a finding accounts for.
+Done when: every finding has its fate, `git diff` shows only edits a finding accounts for, and they are committed as `clean <date>`.
 
-## Step 3 — Report and record
+## Step 3 — Make it efficient
 
-Write `logs/tidy-<date>.md` in the wiki's language, under a hundred lines: the deadlines first; then what was cleaned, one line each; what stays open, one line each with what would settle it; the count per family against the previous tidy, or "first run". Append one line to `wiki/log.md`: the date, `tidy`, cleaned, open, the report's path. The previous counts are read from the previous report.
+The clean makes the wiki true; this step makes it efficient: a session finds its answer for fewer tokens, and misses nothing. Look at the whole wiki, whatever the scope, because growth does not show in a diff: what each file and section weighs, what it gained since the last tidy, and what an ordinary question or the start of a filing pass has to load. Read what the user has asked of the wiki itself in `state.md` and `decisions.md`. Then find the simple changes that save the most, and make them. The means are yours to judge, and a wiki that already reads well is left alone.
 
-Then commit as `tidy <date>`. With the user present, close on the deadlines and the open questions, and on how to read the change: `git -C <workspace> show`.
+Two things hold:
+- **The base structure.** The files `skills/wiki/SKILL.md` names keep their names and their kind of fact, and stay the way in; what is taken out of one is reached from it and from `index.md`.
+- **Every fact.** Text moves word for word, and the lines taken out are counted against the lines laid down. The append-only files may be split into dated archives, their entries unchanged. Links to what moved are re-pointed, the anchor's included.
 
-Done when: the report is written, the log line points at it, and the `tidy <date>` commit holds both.
+Done when: the same questions are weighed again after the change, no line is lost, and every link resolves.
+
+## Step 4 — Report and record
+
+Write `logs/tidy-<date>.md` in the wiki's language, under a hundred lines: the deadlines first; then what was cleaned, one line each; what was made efficient, with the tokens before and after for the questions weighed, or why nothing was worth changing; what stays open, one line each with what would settle it; the count per family against the previous tidy, or "first run". Append one line to `wiki/log.md`: the date, `tidy`, cleaned, open, the report's path. The previous counts are read from the previous report.
+
+Then commit as `tidy <date>`. With the user present, close on the deadlines and the open questions, and on how to read the change: `git -C <workspace> show`, on `clean <date>` and on `tidy <date>`.
+
+Done when: the report is written, the log line points at it, and the `tidy <date>` commit holds both, after `clean <date>`.
