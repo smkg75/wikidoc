@@ -113,4 +113,4 @@ Retired after 3 failed cycles, or 10 passes at 0 hits. A rule that keeps divergi
 
 ## The wiki
 
-`wiki/` holds what the corpus cannot say about itself: who is who, which entity was live in which period, which arbitration was made and why. A pass starts by reading `context.md` and `state.md`, and ends by writing its leftovers into `state.md`. How the wiki is read and written is `skills/wiki/SKILL.md`'s to say, and a pass follows it.
+`wiki/` holds what the corpus cannot say about itself: who is who, which entity was live in which period, which arbitration was made and why. A pass starts by reading `index.md`, the files it names for the entities and the people, and `state.md`; it opens another context when a document calls for it, and ends by writing its leftovers into `state.md`. How the wiki is read and written is `skills/wiki/SKILL.md`'s to say, and a pass follows it.

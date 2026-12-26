@@ -121,6 +121,15 @@ more efficient, and trust it with the means, as long as the base structure holds
 the aim, what a question costs to answer, and two guards: the structure, and no fact lost. It has
 its own commit, so a reorganisation is reverted without losing the clean.
 
+**`index.md` and `contexts/`, where `context.md` stood** · 2026-12-26
+One file held every durable fact and had become the heaviest one a session reads into, with a single
+subject taking over a third of it. Reduced to an entry point over smaller files, it would have done
+the index's job a second time. So the facts live in `contexts/`, one file per subject, and the index
+alone leads there, still without carrying a fact. `log.md` and `decisions.md` stay whole: measured on
+several hundred reads, neither was ever read through, only searched, so a split would have saved
+nothing and scattered the search. `tidy` moves an older wiki, and until it has, the skills read
+`context.md`.
+
 **A pass archives its record, not its renders** · 2026-09-17
 Measured on a real workspace: 1.7 GB of `logs/` out of 1.8 were page images of closed passes. A
 render is a cache: `collect.py --render` redraws it from the original in seconds, and what a closed

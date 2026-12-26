@@ -61,13 +61,13 @@ Done when: every finding has its fate, `git diff` shows only edits a finding acc
 
 ## Step 3 — Make it efficient
 
-The clean makes the wiki true; this step makes it efficient: a session finds its answer for fewer tokens, and misses nothing. Look at the whole wiki, whatever the scope, because growth does not show in a diff: what each file and section weighs, what it gained since the last tidy, and what an ordinary question or the start of a filing pass has to load. Read what the user has asked of the wiki itself in `state.md` and `decisions.md`. Then find the simple changes that save the most, and make them. The means are yours to judge, and a wiki that already reads well is left alone.
+The clean makes the wiki true; this step makes it efficient: a session finds its answer for fewer tokens, and misses nothing. Look at the whole wiki, whatever the scope, because growth does not show in a diff: what each file and section weighs, what it gained since the last tidy, and what an ordinary question or the start of a filing pass has to load. Judge a file by how it is read: one that is only ever searched costs nothing by its size. Read what the user has asked of the wiki itself in `state.md` and `decisions.md`. Then find the simple changes that save the most, and make them. The means are yours to judge, and a wiki that already reads well is left alone.
 
 Two things hold:
-- **The base structure.** The files `skills/wiki/SKILL.md` names keep their names and their kind of fact, and stay the way in; what is taken out of one is reached from it and from `index.md`.
-- **Every fact.** Text moves word for word, and the lines taken out are counted against the lines laid down. The append-only files may be split into dated archives, their entries unchanged. Links to what moved are re-pointed, the anchor's included.
+- **The base structure.** It is the one `skills/wiki/SKILL.md` describes: `index.md` the only way in, `contexts/` for the durable facts, and each other file with its name and its kind of fact. A wiki that still holds `context.md` is moved to it here: every section goes to the file of its subject in `contexts/`, then `context.md` goes, and `index.md` points at each file without taking any of their facts.
+- **Every fact.** Text moves word for word, and the lines taken out are counted against the lines laid down. `decisions.md` and `log.md` stay whole. Links to what moved are re-pointed, the anchor's included; those inside a dated entry stay as written.
 
-Done when: the same questions are weighed again after the change, no line is lost, and every link resolves.
+Done when: the same questions are weighed again after the change, no line is lost, and every link outside a dated entry resolves.
 
 ## Step 4 — Report and record
 

@@ -5,7 +5,7 @@ description: Reads and writes the wiki of the document corpus. Use when a questi
 
 # Wiki
 
-`$WIKIDOC_HOME/wiki/` (default `~/.wikidoc/wiki/`) holds what the corpus cannot say about itself: who is who, which entity was live in which period, which arbitration was made and why. `context.md` carries the durable facts, `decisions.md` the dated arbitrations, `state.md` the present — one current line per dossier in flight, and the open questions — `log.md` the chronicle of what happened and when, `filing-patterns.md` and `trash-criteria.md` the observed destinations and removal criteria. A wiki grows the files its owner needs; `index.md` names them all.
+`$WIKIDOC_HOME/wiki/` (default `~/.wikidoc/wiki/`) holds what the corpus cannot say about itself: who is who, which entity was live in which period, which arbitration was made and why. `contexts/` carries the durable facts, one file per subject — the entities and their status, the people, then each entity or large dossier — `decisions.md` the dated arbitrations, `state.md` the present — one current line per dossier in flight, and the open questions — `log.md` the chronicle of what happened and when, `filing-patterns.md` and `trash-criteria.md` the observed destinations and removal criteria. A wiki grows the files its owner needs; `index.md` is the only way in and names them all. A wiki that still holds a single `context.md` reads and writes its facts there until `tidy` splits it.
 
 No `wiki/index.md`: stop on "Run `/wikidoc:setup` first".
 

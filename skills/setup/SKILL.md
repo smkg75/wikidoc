@@ -68,15 +68,16 @@ its own evidence gets an answer; an abstract one gets a shrug.
 
 Write `config.yaml` EARLY — after the first answers, not at the end — and
 re-grill from it: read it back block by block; every block the user corrects is
-a misunderstanding you almost shipped. Note context into `wiki/context.md` as
-it comes — who is who, which entity was live when — not into your own head.
+a misunderstanding you almost shipped. Note context into `wiki/contexts/` as
+it comes, one file per subject — who is who, which entity was live when — not
+into your own head.
 
 Cover: the entities and how each is recognised in text (most people have one or
 two and no company; an entity with no identifier is normal — it matches on
 text); what counts as sensitive here; what must never be touched; the tag
 taxonomy; the corpus language.
 
-Done when every open question is answered, or dated in `wiki/context.md`.
+Done when every open question is answered, or dated in `wiki/contexts/`.
 
 ## 4. LAYOUT
 
@@ -113,7 +114,7 @@ lives somewhere other than `~/.claude/CLAUDE.md`, the default the pointer check
 reads (§6 says why that file). Seed rules from the SURVEY families, each
 born `status: shadow`, counters at 0, `learned_from` filled — evaluated every
 pass, never applied until the user promotes them. Create empty `memory.jsonl`;
-complete `wiki/context.md`.
+complete `wiki/contexts/`, and `wiki/index.md` with one line per file.
 
 Then make the workspace a git repository: `git init` at its root, local, with
 no remote — it holds private facts and stays on this machine. `.gitignore`:
@@ -141,19 +142,19 @@ Audit the user's instruction files (CLAUDE.md, AGENTS.md…). Two kinds of lines
 - **Process lines stay.** A hard rule gating an irreversible gesture —
   "removal = OS bin only, never rm" — MUST stay in the instructions file: it
   holds in sessions that never open the wiki.
-- **Corpus facts move** to `wiki/context.md` — who is who, which folder holds
+- **Corpus facts move** to `wiki/contexts/` — who is who, which folder holds
   what, entity histories. Each moved fact is replaced by a CONDITIONAL pointer,
   "situation → path", never a bare link:
 
-> Filing or searching personal documents → read `~/.wikidoc/wiki/context.md`.
-> A question about an entity's history → `~/.wikidoc/wiki/context.md`.
+> Filing or searching personal documents → read `~/.wikidoc/wiki/index.md`.
+> A question about an entity's history → its file in `~/.wikidoc/wiki/contexts/`.
 
 Pointers alone make the wiki read-only, and a corpus that is only ever read
 goes stale. So the anchor also carries **one write rule**, and it says that the
 wiki is written **in any session, without invoking this skill**: a durable fact
 established by digging — an identifier, a surface, a correspondent, a
 reference amount, an arbitration — is written to `wiki/` the moment it
-surfaces, into `context.md` (durable facts), `decisions.md` (dated
+surfaces, into `contexts/` (durable facts, one file per subject), `decisions.md` (dated
 arbitrations), `filing-patterns.md` / `trash-criteria.md` (observed
 destinations and removal criteria), `log.md` (dated events, appended) or
 `state.md` (the present: one line per dossier in flight, what stayed
