@@ -331,7 +331,7 @@ belongs to apply.py alone.
   key is absent: `~/.claude/CLAUDE.md`), warn on any backticked path it
   cites that no longer resolves — a dead pointer is a fact that left the
   instructions file and arrived nowhere. A relative
-  pointer resolves against the workspace AND against root before it warns;
+  pointer resolves against the workspace, its `wiki/` AND root before it warns;
   slash-commands are not paths.
 
 **Rule-craft, `--learn` included, runs in a subagent** — the protocol and

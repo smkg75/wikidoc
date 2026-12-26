@@ -722,15 +722,17 @@ def check_anchors(cfg):
                 continue                  # globs and variables are not checkable
             if re.fullmatch(r"/[\w-]+", tok):
                 continue                  # a slash-command (`/wikidoc`), not a path
-            # A relative pointer is root-relative OR workspace-relative: the
-            # instruction files cite `wiki/state.md` and `config.yaml`, which
-            # live under the workspace, right next to `Perso/...`, which lives
+            # A relative pointer is root-relative, workspace-relative OR
+            # wiki-relative: the instruction files cite `wiki/state.md` and
+            # `config.yaml`, which live under the workspace, `contexts/`, which
+            # lives under its wiki, right next to `Perso/...`, which lives
             # under root. Resolving against one only turns every pointer of the
             # other into a false "no longer resolves" — and a warning that cries
             # wolf on every run is a warning nobody reads.
             cands = [os.path.expanduser(tok)]
             if not os.path.isabs(cands[0]):
                 cands = [os.path.join(cfg["workspace"], tok),
+                         os.path.join(cfg["workspace"], "wiki", tok),
                          os.path.join(cfg["root"], tok)]
             if not any(os.path.lexists(c) for c in cands):
                 warnings.append(f"{anchor}: `{tok}` no longer resolves")
